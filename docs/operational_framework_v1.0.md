@@ -1,5 +1,5 @@
 
-# GoldAI – Operational Framework v1.0
+# Gold Prediction AI System – Operational Framework v1.0
 ## Hybrid Intelligence Operation for Gold Market Research, Forecasting & Decision Support
 
 **Document type:** Operational Framework  
