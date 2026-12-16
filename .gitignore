@@ -1,5 +1,7 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
 venv/
 .venv/
 env/
@@ -8,3 +10,8 @@ env/
 .idea/
 *.log
 data/raw/
+*.db
+*.sqlite3
+dist/
+build/
+*.egg-info/

@@ -5,15 +5,13 @@
 **Version:** 1.0 – Revised Draft  
 **Status:** Proposed – Pre-Implementation  
 **Last Updated:** 14 December 2026  
-**Owner:** Research Lead / Data Governance  
 **Scope:** Gold Market Intelligence & Decision Support System
 
 ---
 
 ## 1. Purpose
 
-This document is the single source of truth for external data sources considered for GoldAI.
-It defines:
+This document defines:
 - What data the system needs.
 - Which providers may supply that data.
 - The authority, reliability and limitations of each source.
@@ -82,7 +80,6 @@ The following sources form the initial candidate registry. Statuses are proposed
 | DOM-04 | Licensed domestic market-data provider | Historical provider-level quotations, where licensed | Tier 2, subject to provider provenance | PENDING – provider not selected |
 
 Official provider websites:
-
 - SJC: https://sjc.com.vn/gia-vang-online
 - PNJ: https://www.pnj.com.vn/site/gia-vang
 - DOJI: https://banggia.doji.vn
@@ -121,7 +118,7 @@ Frankfurter provides reference rates collected from central banks and other offi
 
 The terms of the underlying data provider continue to apply. Frankfurter also warns that rates may be delayed, missing or revised, and that blended rates are its own calculations rather than official rates from a particular institution.
 
-GoldAI must therefore:
+The system must therefore:
 
 - Record the selected underlying provider where available.
 - Review that provider's terms before approving the relevant series.
@@ -133,9 +130,9 @@ Frankfurter XAU reference rates are a candidate for daily historical research, n
 
 **World Bank conditions:**
 
-World Bank Commodity Pink Sheet provides monthly and annual commodity-price history, including gold. The World Bank's default open-data license is CC BY 4.0 for datasets produced by the World Bank and distributed as open data. Dataset-specific metadata and licensing must still be checked before use.
+World Bank Commodity Pink Sheet provides monthly and annual commodity-price history, including gold. The World Bank's default open-data license is CC BY 4.0 for datasets produced by the World Bank and distributed as open data .Dataset-specific metadata and licensing must still be checked before use.
 
-If the applicable dataset is confirmed under CC BY 4.0, GoldAI must provide appropriate attribution and indicate material modifications.
+If the applicable dataset is confirmed under CC BY 4.0, the system must provide appropriate attribution and indicate material modifications.
 
 The Pink Sheet is suitable for long-term historical research and macroeconomic analysis. It is not a substitute for daily or intraday XAU/USD data.
 
@@ -182,7 +179,7 @@ Commercial-bank rates may be used only as bank-specific observations after usage
 
 - Keep SBV as the preferred source when the research question specifically requires the official central rate.
 - Use Frankfurter as a candidate daily reference-rate source after provider-level rights review.
-- Use a licensed FX provider if GoldAI later requires more suitable market observations.
+- Use a licensed FX provider if the system later requires more suitable market observations.
 - If no suitable source is approved, omit FX-dependent calculations rather than silently substituting another rate type.
 
 ### 3.4 Macroeconomic and Financial Indicators
@@ -209,9 +206,7 @@ Reference URLs:
 
 **U.S. Treasury:**
 
-The official XML feed provides daily Treasury yield data, including nominal and real yield curves. Its published documentation describes the available feed structures and historical coverage.
-
-The observations are based on indicative market quotations and must not be represented as actual transaction prices.
+The official XML feed provides daily Treasury yield data, including nominal and real yield curves. Its published documentation describes the available feed structures and historical coverage. The observations are based on indicative market quotations and must not be represented as actual transaction prices.
 
 **BLS:**
 
@@ -223,9 +218,7 @@ Use BEA's official API and publications as primary candidates. Before approval, 
 
 **Federal Reserve Board:**
 
-The Board states that, unless otherwise indicated, information on its website is public domain and may be copied and distributed with attribution. Third-party materials, photos, graphics and other specially identified content may have separate restrictions.
-
-Use official statements, minutes and policy publications for policy-event verification. Review individual content rights before copying or redistributing protected materials.
+The Board states that, unless otherwise indicated, information on its website is public domain and may be copied and distributed with attribution. Third-party materials, photos, graphics and other specially identified content may have separate restrictions. Use official statements, minutes and policy publications for policy-event verification. Review individual content rights before copying or redistributing protected materials.
 
 **FRED/ALFRED:**
 
@@ -253,9 +246,7 @@ Reference URLs:
 
 Goldhub provides valuable market research and data, but public availability, registration access or downloadable files do not automatically establish unrestricted rights for storage, commercial use, model training or redistribution.
 
-GoldAI must review the applicable terms for each dataset before use.
-
-Do not treat monthly or quarterly ETF and supply-demand data as real-time market observations.
+The system must review the applicable terms for each dataset before use. Do not treat monthly or quarterly ETF and supply-demand data as real-time market observations.
 
 ### 3.6 Policy, Regulatory and Event Intelligence
 
@@ -275,9 +266,7 @@ Reference URLs:
 - State Bank of Vietnam: https://www.sbv.gov.vn
 - Federal Reserve: https://www.federalreserve.gov
 
-Policy intelligence must preserve the original document, issuing authority, publication date, effective date, amendments and current legal status.
-
-News and secondary commentary may be used to discover potential events, but must not replace official legal or regulatory verification.
+Policy intelligence must preserve the original document, issuing authority, publication date, effective date, amendments and current legal status. News and secondary commentary may be used to discover potential events, but must not replace official legal or regulatory verification.
 
 ---
 
@@ -299,7 +288,7 @@ The MVP should prioritize data that can be used lawfully, consistently and with 
 | P2 | Continuous XAU/USD | Licensed market-data provider | None assumed | Pending |
 | P2 | LBMA benchmark | Licensed LBMA data access | Frankfurter reference data for a different research purpose | Pending |
 
-**MVP constraint:** GoldAI must not claim to forecast domestic SJC prices until a sufficiently reliable and lawfully usable domestic historical dataset has been obtained and validated.
+**MVP constraint:** The system must not claim to forecast domestic SJC prices until a sufficiently reliable and lawfully usable domestic historical dataset has been obtained and validated.
 
 If domestic price data remain unavailable, the MVP may proceed with international gold research while clearly excluding domestic price forecasts and premium calculations.
 
@@ -341,7 +330,7 @@ A source may not be approved if its identity, provenance or usage rights cannot 
 
 ## 6. Data Capture and Timestamp Rules
 
-GoldAI must preserve point-in-time integrity.
+The system must preserve point-in-time integrity.
 
 ### 6.1 Required timestamps
 
@@ -349,8 +338,8 @@ GoldAI must preserve point-in-time integrity.
 |---|---|
 | observation_time | Time represented by the market or economic observation |
 | publication_time | Time the provider published the observation |
-| first_seen_time | First time GoldAI detected the observation |
-| retrieved_at | Time GoldAI retrieved the source |
+| first_seen_time | First time the system detected the observation |
+| retrieved_at | Time the system retrieved the source |
 | available_at | Time the information became available for use in a simulated or actual research process |
 | effective_at | Time a policy or regulation became effective |
 | revision_time | Time a previously published observation was revised |
@@ -433,7 +422,7 @@ Missing data must never be silently replaced with zero or another provider's val
 
 ### 8.1 Approval requirements
 
-Before a source is approved for research, GoldAI must verify:
+Before a source is approved for research, the system must verify:
 
 - Provider identity and provenance.
 - Data relevance and methodological suitability.
@@ -445,7 +434,7 @@ Before a source is approved for research, GoldAI must verify:
 - Attribution and notice requirements.
 - Known data limitations.
 
-Before production approval, GoldAI must additionally validate:
+Before production approval, the system must additionally validate:
 
 - Repeatable extraction.
 - Monitoring and failure handling.
@@ -472,7 +461,7 @@ Examples:
 The following must not be treated as approved defaults:
 
 - Metals-API: do not use without written confirmation that the intended model-development, storage and internal research use is permitted under the applicable plan and terms.
-- Twelve Data: do not use without confirmation that the relevant license permits GoldAI's intended data storage, analytics and model-development use.
+- Twelve Data: do not use without confirmation that the relevant license permits the system's intended data storage, analytics and model-development use.
 - Any provider with unclear ownership, unclear redistribution rights or restrictive competitive-product clauses.
 - Any website where collection would require bypassing access controls or violating applicable terms.
 
@@ -529,7 +518,7 @@ Automate only after:
 - Rate limits and access conditions are understood.
 - Failure and fallback handling are tested.
 
-GoldAI must not introduce scraping as a default collection method simply because a website has no public API.
+the system must not introduce scraping as a default collection method simply because a website has no public API.
 
 ---
 
@@ -550,7 +539,7 @@ The following issues remain unresolved and must be tracked within this registry.
 | BEA | Complete API and dataset-specific terms review |
 | FRED/ALFRED | Review each selected series and historical-vintage use |
 | Domestic collection cadence | Determine after technical and rights validation |
-| Redistribution | Define separately if GoldAI later publishes data or research outputs externally |
+| Redistribution | Define separately if the system later publishes data or research outputs externally |
 
 No unresolved item should be represented as completed or legally approved.
 
@@ -578,14 +567,14 @@ The registry must preserve the date and evidence of each material review.
 
 ---
 
-## 12. Relationship with Other GoldAI Documents
+## 12. Relationship with Other system's Documents
 
 This registry is the single canonical source for source identity, access conditions, usage rights, validation status and source limitations.
 
 It is aligned with:
 
-- **Project Scope & Intelligence Requirements:** Defines what intelligence and data GoldAI needs.
-- **Operational Framework:** Defines how GoldAI operates, governs research and manages evidence.
+- **Project Scope & Intelligence Requirements:** Defines what intelligence and data the system needs.
+- **Operational Framework:** Defines how the system operates, governs research and manages evidence.
 - **Data Source Registry:** Defines where the data comes from, how it may be accessed and used, and whether it is approved.
 
 No separate overlapping source-list, source-evaluation or data-governance document should be created unless a distinct operational requirement emerges.

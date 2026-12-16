@@ -6,33 +6,29 @@
 **Version:** 1.0  
 **Status:** Proposed operating model – pre-implementation  
 **Operating model:** Hybrid Intelligence Operation (Human + AI)  
-**Primary objective:** Research + Decision Intelligence  
 **Market scope:** Vietnam domestic gold and international gold markets  
-**Language:** English  
-**Prepared:** 14 December 2026
+
 
 ---
 
 # 1. Executive Summary
 
-Gold Prediction AI is conceived as a **Gold Market Intelligence and Operational Decision System**, not merely a price-prediction application or a conventional software product.
+Gold Prediction AI System is conceived as a **Gold Market Intelligence and Operational Decision System**, not merely a price-prediction application or a conventional software product.
 
 Its purpose is to operate as an AI-enabled gold research desk. It continuously observes domestic and international gold markets, verifies quantitative and qualitative information, interprets market drivers, develops probabilistic forecasts, assesses uncertainty and risk, and converts research findings into transparent decision-support recommendations.
 
-Gold Prediction AI follows a **Hybrid Intelligence Operation**:
+The system follows a **Hybrid Intelligence Operation**:
 
 - AI agents perform most repeatable research and analytical work: data collection, source monitoring, information extraction, data-quality checks, market analysis, quantitative modelling, scenario generation, report preparation and performance monitoring.
 - Human oversight establishes research priorities, validates material information, reviews assumptions, approves high-impact recommendations, manages exceptions and governs risk.
 - Every important output must be traceable to evidence, time-stamped information, explicit assumptions and a documented analytical process.
 - Forecasts and recommendations must be evaluated against subsequent outcomes. A plausible explanation is not proof of predictive skill.
 
-The operating cycle is: **Observe → Verify → Interpret → Forecast → Assess Risk → Decide → Review → Learn**
-
 The initial scope covers both:
 1. **Vietnam domestic gold:** SJC gold bars, gold rings and relevant domestic retail-market quotations, with explicit attention to local premiums, buy/sell spreads, market liquidity and policy effects.
 2. **International gold:** XAU/USD spot market and relevant global market, currency, rates, macroeconomic, investment-flow and geopolitical indicators.
 
-The Gold Prediction AI must not assume that domestic prices move one-for-one with international gold prices. Domestic market structure, exchange rates, local supply-demand conditions, regulation and market interventions can create material differences.
+The system must not assume that domestic prices move one-for-one with international gold prices. Domestic market structure, exchange rates, local supply-demand conditions, regulation and market interventions can create material differences.
 
 This framework defines the operating model, responsibilities, research standards, procedures, decision controls, performance measures and implementation phases. It does **not** prescribe a final software architecture. Technology should enable the operating model rather than dictate it.
 
@@ -40,9 +36,9 @@ This framework defines the operating model, responsibilities, research standards
 
 ## 2.1 Project identity
 
-**GoldAI – Gold Market Intelligence & Decision Support Operation**
+**Gold Prediction AI System – Gold Market Intelligence & Decision Support Operation**
 
-Research orientation: **A Policy-Aware, Regime-Adaptive and Probabilistic Intelligence Framework for Vietnam and International Gold Markets.**
+**Research orientation**: **A Policy-Aware, Regime-Adaptive and Probabilistic Intelligence Framework for Vietnam and International Gold Markets.**
 
 ## 2.2 Vision
 
@@ -161,7 +157,7 @@ Do not compare forecasts that use different target definitions or cutoff convent
 
 ## 4.1 Operating structure
 
-GoldAI is organised into seven functional desks. These are operational responsibilities, not necessarily separate teams or software services.
+The system is organised into seven functional desks. These are operational responsibilities, not necessarily separate teams or software services.
 
 1. Market Intelligence
 2. Policy & Event Intelligence
@@ -322,8 +318,6 @@ Provide a reliable, time-aligned view of domestic and international gold markets
 ## 6.4 Domestic premium methodology
 
 The domestic premium must be defined consistently.
-
-At minimum, document:
 - Domestic product and provider used.
 - Domestic buy or sell quotation.
 - International reference price and timestamp.
@@ -536,7 +530,6 @@ Candidate regimes may include:
 
 Regimes are analytical estimates, not objective labels known with certainty. Record regime probabilities, transition uncertainty and the evidence supporting classification.
 
-Do not split into separate models for every regime unless sufficient data and controlled experiments demonstrate an improvement.
 
 ## 9.5 Probabilistic forecasts
 
@@ -549,7 +542,6 @@ Where data and validation permit, report:
 - Forecast uncertainty and key drivers.
 - Conditions under which the forecast should be treated as invalid.
 
-Check quantile ordering and detect quantile crossing. Do not imply that Q10–Q90 is a guaranteed range.
 
 ## 9.6 Separate target definitions
 
@@ -560,16 +552,14 @@ Maintain distinct targets where appropriate:
 - Domestic gold-ring quotations.
 - Domestic premium relative to a defined international reference.
 
-A model trained on one target must not be presented as forecasting another target without a validated mapping.
+A model trained on one target must be presented as forecasting another target with a validated mapping.
 
 ## 9.7 Evaluation
 
-Use chronological train/validation/test design and rolling or walk-forward evaluation where appropriate.
-
-Candidate metrics:
+Use chronological train/validation/test design and rolling or walk-forward evaluation where appropriate. Candidate metrics:
 - MAE.
 - RMSE.
-- sMAPE or MAPE only when mathematically and economically appropriate.
+- sMAPE or MAPE (only when mathematically and economically appropriate).
 - Directional accuracy.
 - Pinball loss.
 - Prediction interval coverage.
@@ -578,9 +568,7 @@ Candidate metrics:
 - Performance by horizon, market and regime.
 - Performance during policy and major event periods.
 
-Compare with simple baselines. Evaluate forecast usefulness after realistic spreads, fees and other transaction costs when studying strategies.
-
-Never select a model solely because it performs best on one historical split or one metric.
+Compare with simple baselines. Evaluate forecast usefulness after realistic spreads, fees and other transaction costs when studying strategies. Never select a model solely because it performs best on one historical split or one metric.
 
 ## 9.8 Research experiment register
 
@@ -646,7 +634,7 @@ A simple initial classification may be used:
 - **HIGH:** Significant uncertainty, event risk or model/data concern; consequential recommendations should be restricted pending review.
 - **CRITICAL:** Normal decision process is unreliable or compromised; activate the relevant circuit breaker and suspend affected automated recommendations.
 
-Thresholds must be calibrated from evidence and approved by the Risk Owner. Do not invent numeric thresholds before sufficient historical analysis.
+Thresholds must be calibrated from evidence and approved by the Risk Owner.
 
 ## 10.5 Conditions that invalidate a forecast
 
@@ -861,8 +849,6 @@ Backtests must use the information available at the simulated decision time. Rev
 - Provenance.
 - Revision transparency.
 
-A failed quality check should create a visible exception, not silently substitute a plausible value.
-
 # 14. Research Governance and Documentation
 
 ## 14.1 Research standards
@@ -982,8 +968,6 @@ Potential capabilities include:
 - Report generation and decision logging.
 - Model/version monitoring.
 - Access control, backup and audit logging.
-
-These are capability requirements, not a commitment to a specific architecture or technology stack.
 
 ## 17.3 AI agent controls
 
@@ -1169,8 +1153,6 @@ The following must be decided before detailed implementation. Do not silently as
 
 # 21. Definition of Operational Readiness
 
-GoldAI should not be considered operationally ready merely because a dashboard or forecasting model runs.
-
 Minimum readiness requires:
 
 - Defined operational purpose and scope.
@@ -1188,9 +1170,7 @@ Minimum readiness requires:
 
 # 22. Closing Principle
 
-GoldAI's competitive value should not be measured by the number of AI agents, complexity of the model or visual sophistication of the application.
-
-Its value should be measured by whether it can consistently:
+The system's competitive value should not be measured by the number of AI agents, complexity of the model or visual sophistication of the application. Its value should be measured by whether it can consistently:
 
 - Observe the right information.
 - Verify what is true and when it became known.
@@ -1201,4 +1181,3 @@ Its value should be measured by whether it can consistently:
 - Support accountable decisions.
 - Learn systematically from outcomes.
 
-**The operational core comes first. Software, agents and models are built to serve that core.**
