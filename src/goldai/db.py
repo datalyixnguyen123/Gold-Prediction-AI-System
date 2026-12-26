@@ -24,6 +24,7 @@ def build_engine() -> Engine:
             "GoldAI requires PostgreSQL via postgresql+psycopg outside tests; "
             f"received database driver '{url.drivername}'."
         )
+    
     options: dict[str, Any] = {"pool_pre_ping": True}
     if not is_test_sqlite:
         options.update(pool_size=5, max_overflow=10, pool_recycle=1800)

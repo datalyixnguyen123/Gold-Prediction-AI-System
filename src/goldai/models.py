@@ -84,12 +84,8 @@ class MarketSnapshot(Base):
 class SnapshotObservation(Base):
     __tablename__ = "snapshot_observations"
 
-    snapshot_id: Mapped[str] = mapped_column(
-        ForeignKey("market_snapshots.id", ondelete="RESTRICT"), primary_key=True
-    )
-    observation_id: Mapped[str] = mapped_column(
-        ForeignKey("market_observations.id", ondelete="RESTRICT"), primary_key=True
-    )
+    snapshot_id: Mapped[str] = mapped_column(ForeignKey("market_snapshots.id", ondelete="RESTRICT"), primary_key=True)
+    observation_id: Mapped[str] = mapped_column(ForeignKey("market_observations.id", ondelete="RESTRICT"), primary_key=True)
     availability_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (Index("idx_snap_obs_observation_id", "observation_id"),)
@@ -98,9 +94,7 @@ class ForecastRecord(Base):
     __tablename__ = "forecast_records"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    snapshot_id: Mapped[str] = mapped_column(
-        ForeignKey("market_snapshots.id", ondelete="RESTRICT"), index=True
-    )
+    snapshot_id: Mapped[str] = mapped_column(ForeignKey("market_snapshots.id", ondelete="RESTRICT"), index=True)
     target_code: Mapped[str] = mapped_column(String(50), index=True)
     provider: Mapped[str] = mapped_column(String(120), index=True)
     market: Mapped[str] = mapped_column(String(30), index=True)
@@ -120,9 +114,7 @@ class ForecastRecord(Base):
     upper_quantile: Mapped[Decimal | None] = mapped_column(Numeric(24, 8), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
-    __table_args__ = (
-        Index("idx_forecast_target_provider_created", "target_code", "provider", "created_at"),
-    )
+    __table_args__ = (Index("idx_forecast_target_provider_created", "target_code", "provider", "created_at"),)
 
 class ApprovalRecord(Base):
     __tablename__ = "approval_records"
@@ -141,9 +133,7 @@ class ApprovalRecord(Base):
     self_review_check: Mapped[str] = mapped_column(String(30), default="NOT_APPLICABLE")
     review_mode: Mapped[str | None] = mapped_column(String(30), nullable=True)
 
-    __table_args__ = (
-        Index("idx_audit_target_acted", "target_type", "target_id", "acted_at"),
-    )
+    __table_args__ = (Index("idx_audit_target_acted", "target_type", "target_id", "acted_at"),)
 
 class ExceptionRecord(Base):
     __tablename__ = "exception_records"
@@ -159,9 +149,7 @@ class ExceptionRecord(Base):
     status: Mapped[str] = mapped_column(String(20), default="ACTIVE", index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
-    __table_args__ = (
-        Index("idx_exc_rule_status_window", "rule_overridden", "status", "effective_at", "expires_at"),
-    )
+    __table_args__ = (Index("idx_exc_rule_status_window", "rule_overridden", "status", "effective_at", "expires_at"),)
 
 class GovernanceState(Base):
     __tablename__ = "governance_state"
@@ -170,7 +158,6 @@ class GovernanceState(Base):
     review_mode: Mapped[str] = mapped_column(String(30), default="DUAL_CONTROL")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     updated_by: Mapped[str] = mapped_column(String(255))
-
 
 
 @event.listens_for(ApprovalRecord, "before_update")

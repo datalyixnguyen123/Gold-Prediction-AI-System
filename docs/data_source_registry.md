@@ -140,7 +140,6 @@ The Pink Sheet is suitable for long-term historical research and macroeconomic a
 
 LBMA Gold Price is a benchmark, not a continuous spot-price feed. Website display access does not automatically grant benchmark usage, storage or redistribution rights.
 
-Do not use LBMA benchmark data for production valuation or redistribution until the applicable license is confirmed.
 
 **Continuous XAU/USD conditions:**
 
@@ -164,16 +163,12 @@ Relevant URLs:
 
 **Important distinctions:**
 
-The following are different data requirements and must not be merged:
-
 - SBV central rate.
 - SBV reference buying/selling rates, where applicable.
 - Commercial-bank buying/selling rates.
 - Aggregated market reference rates.
 
-Frankfurter USD/VND must not be labeled as an SBV central rate or an executable commercial-bank quotation.
-
-Commercial-bank rates may be used only as bank-specific observations after usage rights and data provenance are verified.
+Frankfurter USD/VND must not be labeled as an SBV central rate or an executable commercial-bank quotation. Commercial-bank rates may be used only as bank-specific observations after usage rights and data provenance are verified.
 
 **Initial decision:**
 
@@ -222,9 +217,7 @@ The Board states that, unless otherwise indicated, information on its website is
 
 **FRED/ALFRED:**
 
-FRED remains an optional distribution and historical-vintage platform, not the default primary source.
-
-Its API terms explicitly state that underlying series may belong to third parties and that API availability does not override those owners' rights.
+FRED remains an optional distribution and historical-vintage platform, not the default primary source. Its API terms explicitly state that underlying series may belong to third parties and that API availability does not override those owners' rights.
 
 Each series must be reviewed individually for copyright labels, permitted internal commercial use, storage, redistribution and model-development rights.
 
@@ -244,9 +237,7 @@ Reference URLs:
 
 **World Gold Council conditions:**
 
-Goldhub provides valuable market research and data, but public availability, registration access or downloadable files do not automatically establish unrestricted rights for storage, commercial use, model training or redistribution.
-
-The system must review the applicable terms for each dataset before use. Do not treat monthly or quarterly ETF and supply-demand data as real-time market observations.
+Goldhub provides valuable market research and data, but public availability, registration access or downloadable files do not automatically establish unrestricted rights for storage, commercial use, model training or redistribution. The system must review the applicable terms for each dataset before use. Do not treat monthly or quarterly ETF and supply-demand data as real-time market observations.
 
 ### 3.6 Policy, Regulatory and Event Intelligence
 
@@ -288,9 +279,7 @@ The MVP should prioritize data that can be used lawfully, consistently and with 
 | P2 | Continuous XAU/USD | Licensed market-data provider | None assumed | Pending |
 | P2 | LBMA benchmark | Licensed LBMA data access | Frankfurter reference data for a different research purpose | Pending |
 
-**MVP constraint:** The system must not claim to forecast domestic SJC prices until a sufficiently reliable and lawfully usable domestic historical dataset has been obtained and validated.
-
-If domestic price data remain unavailable, the MVP may proceed with international gold research while clearly excluding domestic price forecasts and premium calculations.
+**MVP constraint:** The system must not claim to forecast domestic SJC prices until a sufficiently reliable and lawfully usable domestic historical dataset has been obtained and validated. If domestic price data remain unavailable, the MVP may proceed with international gold research while clearly excluding domestic price forecasts and premium calculations.
 
 ---
 
@@ -330,8 +319,6 @@ A source may not be approved if its identity, provenance or usage rights cannot 
 
 ## 6. Data Capture and Timestamp Rules
 
-The system must preserve point-in-time integrity.
-
 ### 6.1 Required timestamps
 
 | Field | Meaning |
@@ -356,11 +343,7 @@ All timestamps must preserve the original timezone and be normalized to UTC for 
 
 ### 6.3 Historical integrity
 
-Historical datasets must preserve original values and subsequent revisions where available.
-
-Backtesting must use only information available at the simulated forecast origin.
-
-Where a provider supports historical vintages, retain the relevant vintage or publication context.
+Historical datasets must preserve original values and subsequent revisions where available. Backtesting must use only information available at the simulated forecast origin. Where a provider supports historical vintages, retain the relevant vintage or publication context.
 
 ---
 
@@ -449,7 +432,6 @@ Before production approval, the system must additionally validate:
 A fallback is valid only when it satisfies the same data requirement or is explicitly approved as a different, clearly labeled data type.
 
 Examples:
-
 - Frankfurter USD/VND reference rate cannot replace an SBV central rate.
 - Commercial-bank USD/VND quotation cannot be relabeled as the SBV rate.
 - World Bank monthly gold price cannot replace continuous XAU/USD.
@@ -469,7 +451,7 @@ A paid subscription or API key does not automatically establish model-training o
 
 ### 8.4 Change control
 
-Any source addition, replacement or material change must update this registry.
+Any source addition, replacement or material change must update this registry. 
 
 The update must include:
 
@@ -486,8 +468,6 @@ No separate source-list or source-evaluation document is required. This registry
 ---
 
 ## 9. Initial Collection Approach
-
-The initial approach should be controlled and conservative.
 
 ### Phase A – Source validation
 
