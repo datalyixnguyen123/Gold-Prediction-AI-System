@@ -18,6 +18,7 @@ def test_migration_creates_schema_and_append_only_triggers(monkeypatch):
     assert {
         "data_sources",
         "market_observations",
+        "ingestion_batches",
         "market_snapshots",
         "snapshot_observations",
         "forecast_records",
@@ -27,10 +28,31 @@ def test_migration_creates_schema_and_append_only_triggers(monkeypatch):
     }.issubset(tables)
 
     assert "created_by" in {column["name"] for column in inspector.get_columns("data_sources")}
+    
     observation_columns = {column["name"] for column in inspector.get_columns("market_observations")}
     assert {"ingested_by", "reviewed_at", "review_note"}.issubset(observation_columns)
+    
     snapshot_columns = {column["name"] for column in inspector.get_columns("market_snapshots")}
     assert {"review_mode", "flags", "exception_id"}.issubset(snapshot_columns)
+
+    observation_columns = {
+        column["name"]
+        for column in inspector.get_columns("market_observations")
+    }
+    assert {
+        "ingested_by",
+        "reviewed_at",
+        "review_note",
+        "content_hash",
+        "revision_of_id",
+    }.issubset(observation_columns)
+
+    indexes = inspector.get_indexes("market_observations")
+    assert any(
+        index["name"] == "idx_obs_source_content_hash"
+        and not index["unique"]
+        for index in indexes
+    )
 
     with test_engine.begin() as connection:
         connection.execute(text("""

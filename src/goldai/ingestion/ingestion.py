@@ -28,6 +28,11 @@ REQUIRED_OBSERVATION_FIELDS = frozenset(
     }
 )
 
+TRUSTED_SOURCE_FIELDS = frozenset({
+    "source_id",
+    "provider",
+})
+
 RESERVED_ADAPTER_FIELDS = frozenset({"raw_payload"})
 
 
@@ -72,6 +77,11 @@ class CsvAdapterConfig:
         if empty_headers:
             raise ValueError("header names must not be empty!")
 
+        untrusted_source_fields = TRUSTED_SOURCE_FIELDS & field_map_keys
+        if untrusted_source_fields:
+            names = ", ".join(sorted(untrusted_source_fields))
+            raise ValueError(f"source registry field(s) must be provided through static_fields: {names}!")
+        
         object.__setattr__(self, "field_map",
             MappingProxyType({target: header.strip() for target, header in self.field_map.items()}),
         )
